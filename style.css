@@ -1,0 +1,136 @@
+/* KI-Lage: design profile "heft" (paper, fountain-pen ink, highlighter). No cards, no emoji. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("atkinson-next-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: italic; font-weight: 200 800; font-display: swap;
+  src: url("atkinson-next-latin-italic.woff2") format("woff2");
+}
+
+:root {
+  --tinte: #1f3d8f;
+  --papier: #f1f1ed;
+  --blatt: #ffffff;
+  --text: #1d2330;
+  --grau: #555b68;
+  --linie: #c9ccd3;
+  --haar: #e1e2e5;
+  --rot: #c8372d;
+  --gruen: #2c7a3c;
+  --marker: #fff2a8;
+  --rand: #e7a9a4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tinte: #9db4ff; --papier: #16181d; --blatt: #1d2027; --text: #e6e7ea;
+    --grau: #a3a8b3; --linie: #3a3f4a; --haar: #2a2e36; --rot: #ff8a80; --gruen: #7fd18b;
+    --marker: #5a5120; --rand: #6b3431;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--papier); color: var(--text);
+  font: 17px/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+}
+.seite { max-width: 46rem; margin: 0 auto; padding: 0 1.1rem; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: 1.35rem; margin: 0; color: var(--tinte); letter-spacing: .01em; }
+h2 { font-size: 1.25rem; }
+a { color: var(--tinte); }
+button {
+  font: inherit; color: var(--tinte); background: transparent; cursor: pointer;
+  border: 1px solid var(--linie); border-radius: 2px; padding: .25rem .6rem;
+}
+button:hover { border-color: var(--tinte); }
+button.leise { border-color: transparent; color: var(--grau); padding: .2rem .3rem; }
+button.leise:hover { color: var(--tinte); }
+input, textarea {
+  font: inherit; color: var(--text); background: var(--blatt);
+  border: 1px solid var(--linie); border-radius: 2px; padding: .4rem .5rem; width: 100%;
+}
+[hidden] { display: none !important; }
+
+/* header */
+.kopf { background: var(--blatt); border-bottom: 1px solid var(--linie); position: sticky; top: 0; z-index: 5; }
+.kopf-zeile { max-width: 46rem; margin: 0 auto; padding: .6rem 1.1rem; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: baseline; }
+.reiter { display: flex; gap: .2rem; flex-wrap: wrap; }
+.reiter button { border: none; color: var(--grau); padding: .2rem .45rem; }
+.reiter button.aktiv { color: var(--tinte); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+
+/* day */
+.datum-zeile { display: flex; justify-content: space-between; align-items: baseline; margin-top: 1.2rem; }
+.datum-zeile h2 { margin: 0; }
+.kopfzeile { font-size: 1.08rem; margin: .6rem 0 1.2rem; }
+.kopfzeile:not(:empty) { background: linear-gradient(transparent 55%, var(--marker) 55%); display: inline; }
+
+.hinweis { border-left: 3px solid var(--tinte); padding: .5rem .9rem; margin: 1.4rem 0; background: var(--blatt); }
+.hinweis h3 { margin: 0 0 .3rem; font-size: 1rem; }
+.hinweis p { margin: .3rem 0; }
+.hinweis .knoepfe { display: flex; gap: .5rem; margin-top: .3rem; }
+
+/* sections: ruled notebook page with red margin */
+.abschnitt { margin: 2.2rem 0 0; }
+.abschnitt > h3 {
+  font-size: 1.05rem; color: var(--tinte); margin: 0 0 .2rem;
+  padding-bottom: .25rem; border-bottom: 2px solid var(--tinte);
+}
+.abschnitt .leer { color: var(--grau); font-style: italic; margin: .6rem 0; }
+.eintrag { padding: .9rem 0 .9rem .9rem; border-bottom: 1px solid var(--haar); border-left: 2px solid var(--rand); }
+.eintrag h4 { margin: 0; font-size: 1.04rem; line-height: 1.35; }
+.eintrag h4 a { text-decoration: none; }
+.eintrag h4 a:hover { text-decoration: underline; }
+.meta { color: var(--grau); font-size: .86rem; margin: .1rem 0 .35rem; }
+.feld { margin: .25rem 0; }
+.feld b { font-weight: 600; color: var(--grau); font-size: .86rem; margin-right: .3rem; }
+.warum { background: linear-gradient(transparent 60%, var(--marker) 60%); }
+.aktionen { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; align-items: center; }
+.aktionen button { font-size: .88rem; padding: .15rem .5rem; }
+.aktionen button.gewaehlt-mehr { color: var(--gruen); border-color: var(--gruen); }
+.aktionen button.gewaehlt-weniger { color: var(--rot); border-color: var(--rot); }
+.aktionen button.gewaehlt-probe { color: var(--gruen); border-color: var(--gruen); }
+.grund { display: flex; gap: .4rem; width: 100%; margin-top: .3rem; }
+.grund input { font-size: .9rem; padding: .2rem .4rem; }
+.grund button { white-space: nowrap; }
+
+.lagebild .eintrag { padding: .45rem 0 .45rem .9rem; }
+.lagebild .eintrag h4 { font-size: .98rem; font-weight: 500; }
+.lagebild .aktionen { margin-top: .2rem; }
+.lagebild .aktionen button { font-size: .8rem; padding: .05rem .4rem; }
+
+.mehr-zeigen { margin: .5rem 0 0; }
+.unter { opacity: .85; }
+
+/* lists */
+.checkliste { list-style: none; padding: 0; }
+.checkliste li { display: flex; gap: .6rem; padding: .55rem 0; border-bottom: 1px solid var(--haar); align-items: flex-start; }
+.checkliste input[type=checkbox] { width: auto; margin-top: .35rem; }
+.checkliste .meta { margin: 0; }
+.erledigt-block summary { cursor: pointer; color: var(--grau); margin-top: 1rem; }
+
+.thema-form, .login, .such-form { display: grid; gap: .6rem; margin: 1rem 0 1.6rem; }
+.such-form { grid-template-columns: 1fr auto; }
+.login { max-width: 22rem; margin-top: 2rem; }
+.themen-tabelle { width: 100%; border-collapse: collapse; }
+.themen-tabelle th { text-align: left; color: var(--grau); font-weight: 500; font-size: .88rem; border-bottom: 2px solid var(--tinte); padding: .3rem 0; }
+.themen-tabelle td { padding: .5rem .4rem .5rem 0; border-bottom: 1px solid var(--haar); vertical-align: top; }
+.themen-tabelle .pausiert { color: var(--grau); }
+.gewicht { display: inline-block; height: .5rem; background: var(--tinte); vertical-align: middle; margin-right: .4rem; }
+.leise-text { color: var(--grau); font-size: .92rem; }
+.fehler { color: var(--rot); }
+.ausgaben-liste { list-style: none; padding: 0; columns: 2; }
+.ausgaben-liste li { padding: .15rem 0; }
+.ausgaben-liste a { cursor: pointer; }
+.fuss { display: flex; gap: 1rem; justify-content: flex-end; padding-top: 3rem; padding-bottom: 2rem; }
+.korrektur textarea { margin-top: .4rem; }
+.projektstand-text { white-space: pre-line; font-size: .92rem; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .eintrag { padding-left: .6rem; }
+  .ausgaben-liste { columns: 1; }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f1f1ed">
+<title>KI-Lage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="anmeldung" class="seite" hidden>
+  <h1>KI-Lage</h1>
+  <form id="login-form" class="login">
+    <label>E-Mail <input type="email" id="login-mail" autocomplete="username" required></label>
+    <label>Passwort <input type="password" id="login-pw" autocomplete="current-password" required></label>
+    <button type="submit">Anmelden</button>
+    <p id="login-fehler" class="fehler" hidden></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="kopf">
+    <div class="kopf-zeile">
+      <h1>KI-Lage</h1>
+      <nav class="reiter" aria-label="Bereiche">
+        <button data-ansicht="heute" class="aktiv">Ausgabe</button>
+        <button data-ansicht="ausprobieren">Ausprobieren <span id="zahl-ausprobieren"></span></button>
+        <button data-ansicht="themen">Themen</button>
+        <button data-ansicht="archiv">Archiv</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="seite">
+    <section id="ansicht-heute">
+      <div class="datum-zeile">
+        <button id="tag-zurueck" class="leise" aria-label="Vorheriger Tag">‹ früher</button>
+        <h2 id="datum"></h2>
+        <button id="tag-vor" class="leise" aria-label="Nächster Tag">später ›</button>
+      </div>
+      <p id="kopfzeile" class="kopfzeile"></p>
+      <div id="hinweise"></div>
+      <div id="abschnitte"></div>
+    </section>
+
+    <section id="ansicht-ausprobieren" hidden>
+      <h2>Ausprobieren</h2>
+      <ul id="liste-ausprobieren" class="checkliste"></ul>
+      <details class="erledigt-block"><summary>Erledigt</summary><ul id="liste-erledigt" class="checkliste"></ul></details>
+    </section>
+
+    <section id="ansicht-themen" hidden>
+      <h2>Themen</h2>
+      <p class="leise-text">Das Gewicht passt der nächtliche Lauf anhand deiner Bewertungen in kleinen Schritten an. Neue Themen starten mit niedrigem Gewicht.</p>
+      <form id="thema-form" class="thema-form">
+        <label>Neues Thema <input id="thema-name" required placeholder="z. B. KI-gestützte Sprechprüfungen"></label>
+        <label>Was genau und warum <textarea id="thema-text" rows="3" placeholder="z. B. weil ich den Übekurs Sprechprüfung Englisch 9 ausbauen will"></textarea></label>
+        <button type="submit">Thema hinzufügen</button>
+      </form>
+      <table class="themen-tabelle">
+        <thead><tr><th>Thema</th><th>Gewicht</th><th></th></tr></thead>
+        <tbody id="themen-liste"></tbody>
+      </table>
+    </section>
+
+    <section id="ansicht-archiv" hidden>
+      <h2>Archiv</h2>
+      <form id="such-form" class="such-form">
+        <input id="such-feld" type="search" placeholder="Suchen in Titeln und Zusammenfassungen">
+        <button type="submit">Suchen</button>
+      </form>
+      <div id="such-ergebnis"></div>
+      <h3>Ausgaben</h3>
+      <ul id="ausgaben-liste" class="ausgaben-liste"></ul>
+    </section>
+  </main>
+
+  <footer class="fuss seite">
+    <button id="pw-aendern" class="leise">Passwort ändern</button>
+    <button id="abmelden" class="leise">Abmelden</button>
+  </footer>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
